@@ -81,3 +81,9 @@ async def sync_all():
 
         except Exception as error:
             print(f"Could not sync with {peer['name']}: {error}")
+
+
+
+
+
+        
