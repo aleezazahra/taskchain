@@ -14,7 +14,8 @@ A decentralized task management designed around peer-to-peer synchronization,It 
 - discover and inspect peers
 - exchange task history without depending on a centralized server
 
-## AI usage 
+## AI usage
+
 Used codex to fix import, syntax, and file layout issues across the project (4 minutes got tracked in hackatime too :joy)
 
 ## Tech Stack
@@ -32,8 +33,8 @@ Used codex to fix import, syntax, and file layout issues across the project (4 m
 - pytest
 - pytest-asyncio
 
-## Screenshots 
-![alt text](image.png)
+## Screenshot
+
 ![alt text](image-1.png)
 
 ## Basic working
@@ -51,7 +52,6 @@ Used codex to fix import, syntax, and file layout issues across the project (4 m
 
    ```bash
    git clone https://github.com/aleezazahra/taskchain
-
    cd taskchain
    ```
 
@@ -93,7 +93,6 @@ Used codex to fix import, syntax, and file layout issues across the project (4 m
 
    ```powershell
    git clone https://github.com/aleezazahra/taskchain
-
    cd taskchain
    ```
 
@@ -127,10 +126,7 @@ Used codex to fix import, syntax, and file layout issues across the project (4 m
    taskchain --help
    ```
 
-
 # CLI Usage
-
-
 
 | Command | Description |
 |---|---|
@@ -155,23 +151,34 @@ taskchain history --help
 taskchain identity --help
 taskchain node --help
 ```
+
 ## tasks
 
-``` bash
-taskchain add "task-goes-here  ```
+```bash
+taskchain add "task-goes-here
+```
 
-``` bash
-taskchain task delete "task-id"```
+```bash
+taskchain task delete "task-id"
+```
 
+```bash
+taskchain task list
+```
 
-``` bash taskchain task list ```
-```bash taskchain task reopen ```
-```bash taskchain task delete "task-id"```
-```bash taskchain task edit "task-id" ```
+```bash
+taskchain task reopen
+```
 
+```bash
+taskchain task delete "task-id"
+```
+
+```bash
+taskchain task edit "task-id"
+```
 
 ## Identity Management
-
 
 ```bash
 taskchain identity show
@@ -200,7 +207,6 @@ taskchain identity rename --help
 ```bash
 taskchain history --help
 ```
-
 
 ### Start a node
 
@@ -231,6 +237,3 @@ taskchain node sync --help
 ```
 
 Check the required arguments and options before initiating synchronization.
-
-
-
