@@ -46,6 +46,11 @@ Used codex to fix import, syntax, and file layout issues across the project (4 m
 
 ## Installation
 
+##Pypi
+
+```
+pip install taskchain-p2p```
+
 ### Linux
 
 1. Clone the Repository
