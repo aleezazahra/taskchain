@@ -16,7 +16,8 @@ A decentralized task management designed around peer-to-peer synchronization,It 
 
 ## AI usage
 
-Used codex to fix import, syntax, and file layout issues across the project (4 minutes got tracked in hackatime too :joy)
+Used codex to fix import, syntax, and file layout issues across the project
+used codex to fix bunny image rendering on different terminals so it doesnt break
 
 ## Tech Stack
 
@@ -33,9 +34,9 @@ Used codex to fix import, syntax, and file layout issues across the project (4 m
 - pytest
 - pytest-asyncio
 
-## Screenshot
-
-![alt text](image-1.png)
+## Screenshots
+![alt text](image-2.png)
+![alt text](image-3.png)
 
 ## Basic working
 

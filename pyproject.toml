@@ -11,10 +11,11 @@ dependencies = [
     "pydantic",
     "cryptography",
     "platformdirs",
+    "pillow",
 ]
 
 [project.scripts]
-taskchain = "taskchain.main:app"
+taskchain = "taskchain.main:main"
 
 [dependency-groups]
 dev = [

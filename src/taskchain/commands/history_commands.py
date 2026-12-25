@@ -1,13 +1,13 @@
+
 import json
 import typer
 
 from pathlib import Path
-from rich.console import Console
-from rich.table import Table
 
+from taskchain.cli.ui import console, bunny_table, success
 from taskchain.core.events import get_all_events, get_task_events
+
 app = typer.Typer()
-console = Console()
 
 
 @app.command()
@@ -17,19 +17,18 @@ def history(task_id: str = ""):
         if task_id
         else get_all_events()
     )
-    table = Table(title="TaskChain Event History")
-    table.add_column("Event")
-    table.add_column("Task ID")
-    table.add_column("Type")
- 
-    table.add_column("Date")
+
+    table = bunny_table(
+        "Your event history",
+        ["Event", "Task ID", "Type", "Date"],
+    )
 
     for event in events:
         table.add_row(
             event["id"][:8],
             event["task_id"][:8],
             event["event_type"],
-            event["created_at"]
+            event["created_at"],
         )
 
     console.print(table)
@@ -46,4 +45,4 @@ def export(
         encoding="utf-8"
     )
 
-    console.print(f"Exported {len(events)} events to {output}")
+    success(f"Exported {len(events)} events to {output}")
