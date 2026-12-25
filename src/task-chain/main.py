@@ -1,34 +1,46 @@
-import json
-import hashlib
-
-import uuid
-import os
-
-from datetime import datetime,timezone
-from pathlib import Path
-from typing import Optional
-
 import typer
-from rich.console import Console
-from rich.table import Table
 
-from platformdirs import user_data_path
+from storage.database import initialize_database
+from identity.manager import register_device
+
+
+from commands import(
+    task_commands,
+    history_commands,
+    identity_commands,
+    network_commands
+)
 
 app=typer.Typer(
-    name='taskchain',
-    help="A local-first decentralized task manager",
-    no_args_is_help=True,
+    name="taskchain",
+    help="A local-first decentralized task manager"
 )
 
-identity_app=typer.Typer(
-    help="manage your technical device identity"
+app.add_typer(
+    task_commands.app,
+    name="task"
 )
 
-app.add_typer(identity_app,name="identity")
+app.add_typer(
+    history_commands.app,
+    name="history"
+)
 
-console=Console()
+app.add_typer(
+    identity_commands.app,
+    name="identity"
+)
 
-DATA_DIR=Path(user_data_path("taskchain"))
-DB_PATH=DATA_DIR/"taskchain.db"
-PRIVATE_KEY_PATH=DATA_DIR/"private.pem"
-PUBLIC_KEY_PATH=DATA_DIR/"public.pem"
+app.add_typer(
+    network_commands.app,
+    name="node"
+)
+
+@app.callback()
+
+def startup():
+    initialize_database()
+    register_device()
+
+if __name__=="__main__":
+    app()
