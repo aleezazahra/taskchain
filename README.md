@@ -47,10 +47,11 @@ used codex to fix bunny image rendering on different terminals so it doesnt brea
 
 ## Installation
 
-##Pypi
+## Pypi
 
 ```
-pip install taskchain-p2p```
+pip install taskchain-p2p
+```
 
 ### Linux
 
